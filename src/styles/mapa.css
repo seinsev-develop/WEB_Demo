@@ -1,0 +1,207 @@
+/* src/styles/mapa.css */
+
+/* Tablero principal del mapa */
+.mapa-board {
+  position: relative;
+  margin: 6rem auto 3rem;
+  max-width: 1100px;
+  padding: 2.5rem 2.5rem 2rem;
+  background: rgba(3, 17, 40, 0.96);
+  border-radius: 24px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
+  color: #f9fbff;
+  overflow: hidden;
+}
+
+/* Encabezado */
+.mapa-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.mapa-title {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.mapa-subtitle {
+  font-size: 0.98rem;
+  color: #d0dbff;
+  max-width: 720px;
+  margin: 0.5rem auto 0;
+}
+
+/* Controles superiores */
+.mapa-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.btn-add-point {
+  font-weight: 600;
+  border-radius: 999px;
+  padding-inline: 1.4rem;
+}
+
+.mapa-search {
+  display: flex;
+  flex: 1;
+  max-width: 480px;
+  gap: 0.5rem;
+}
+
+.mapa-search input {
+  border-radius: 999px;
+}
+
+.mapa-search button {
+  border-radius: 999px;
+}
+
+/* Mapa */
+#mapaChimborazo {
+  width: 100%;
+  height: 480px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Panel de puntos */
+.puntos-panel {
+  margin-top: 1.75rem;
+  background: rgba(2, 10, 26, 0.9);
+  border-radius: 18px;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.puntos-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.puntos-help {
+  font-size: 0.9rem;
+  color: #c5d2ff;
+  margin-bottom: 0.75rem;
+}
+
+.puntos-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 190px;
+  overflow-y: auto;
+  border-radius: 12px;
+}
+
+.puntos-empty {
+  font-size: 0.9rem;
+  color: #c5d2ff;
+  padding: 0.5rem 0.25rem;
+}
+
+.puntos-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.65rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.9rem;
+}
+
+.puntos-item:last-child {
+  border-bottom: none;
+}
+
+.puntos-item-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.puntos-item-main strong {
+  display: block;
+}
+
+.puntos-item-desc {
+  color: #c5d2ff;
+  font-size: 0.83rem;
+}
+
+.puntos-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: #c5d2ff;
+}
+
+/* Diálogo */
+.map-dialog::backdrop {
+  background: rgba(3, 10, 25, 0.8);
+}
+
+.map-dialog {
+  border: none;
+  border-radius: 16px;
+  padding: 0;
+  max-width: 560px;
+  width: 100%;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+}
+
+.map-dialog__form {
+  padding: 1.5rem 1.75rem 1.25rem;
+}
+
+.map-dialog__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.map-dialog__footer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .mapa-board {
+    margin: 5.5rem 0.75rem 2rem;
+    padding: 1.75rem 1.25rem 1.5rem;
+  }
+
+  .mapa-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mapa-search {
+    max-width: 100%;
+  }
+
+  #mapaChimborazo {
+    height: 360px;
+  }
+
+  .mapa-contenedor {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+  background: #fff;
+  border-radius: 16px;
+}
+}

@@ -1,0 +1,96 @@
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+      body {
+        background-image: url('../images/Prefectura.PNG');
+        background-size: cover;
+        background-position: left center;
+        background-repeat: no-repeat;
+        min-height: 100vh;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        background-color: #001f3f;
+        padding: 2rem;
+      }
+      .form-container {
+        background-color: rgba(255, 255, 255, 0.95);
+        padding: 2rem 3rem;
+        border-radius: 16px;
+        width: 100%;
+        max-width: 400px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        margin-right: 4rem;
+      }
+      h1 {
+        font-size: 1.8rem;
+        color: #002e5f;
+        margin-bottom: 1.2rem;
+      }
+      p {
+        margin-bottom: 1.5rem;
+        color: #333;
+      }
+      a {
+        color: #0077cc;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: bold;
+        color: #333;
+      }
+      input {
+        width: 100%;
+        padding: 0.6rem;
+        margin-bottom: 1.2rem;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+      }
+      button {
+        width: 100%;
+        padding: 0.75rem;
+        background-color: #0077cc;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background .3s ease;
+      }
+      button:hover {
+        background-color: #005fa3;
+      }
+      .link-inicio {
+        margin-top: 1rem;
+        text-align: center;
+      }
+      .link-inicio a {
+        color: #0077cc;
+        text-decoration: none;
+        font-weight: bold;
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        transition: background-color .3s ease;
+      }
+      .link-inicio a:hover {
+        background-color: #f0f0f0;
+      }
+      .error-message {
+        color: #b00020;
+        background-color: #fdecea;
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+      }

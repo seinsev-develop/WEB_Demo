@@ -1,0 +1,196 @@
+---
+import "../styles/menu.css";   
+import "../styles/chat.css";   
+import fondoUrl from "../images/LOGO TRANSF_DIGIT 1.png?url";
+
+const BASE = import.meta.env.BASE_URL;
+export const prerender = false;
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Centro de Ayuda | Prefectura</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- Botones superiores -->
+    <div class="top-actions">
+      <a class="navbtn" href={`${BASE}menu`}>
+        <i class="bi bi-arrow-left"></i> Volver
+      </a>
+      <a class="navbtn" href={`${BASE}`}>
+        <i class="bi bi-house-door"></i> Inicio
+      </a>
+    </div>
+
+    <!-- Escenario visual igual al menú -->
+    <main class="stage">
+      <img class="bg" src={fondoUrl} alt="Fondo del sitio" />
+      <div class="board">
+        <div class="chat-page">
+          <h1 class="chat-title">Centro de Ayuda</h1>
+          <p class="chat-description">
+            Registra preguntas y respuestas frecuentes sobre el sistema o la Prefectura.
+            Luego podrás consultarlas desde este mismo panel.
+          </p>
+
+          <!-- Sección para registrar nuevas preguntas -->
+          <section class="faq-editor">
+            <h2 class="faq-section-title">Registrar pregunta y respuesta</h2>
+            <form id="faqForm" class="faq-form">
+              <div class="faq-field">
+                <label for="faqQuestion">Pregunta</label>
+                <input
+                  id="faqQuestion"
+                  type="text"
+                  class="faq-input"
+                  placeholder="Ej: ¿Cuál es el horario de atención?"
+                  required
+                />
+              </div>
+
+              <div class="faq-field">
+                <label for="faqAnswer">Respuesta</label>
+                <textarea
+                  id="faqAnswer"
+                  class="faq-textarea"
+                  rows="3"
+                  placeholder="Ej: De lunes a viernes, de 08:00 a 17:00."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="chat-button">Guardar pregunta</button>
+            </form>
+          </section>
+
+
+          <section class="faq-list">
+            <h2 class="faq-section-title">Preguntas frecuentes registradas</h2>
+            <p id="faqEmpty" class="faq-empty">
+              Todavía no hay preguntas registradas. Agrega la primera usando el formulario de arriba.
+            </p>
+            <ul id="faqItems" class="faq-items" aria-label="Lista de preguntas frecuentes"></ul>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script is:inline>
+      const STORAGE_KEY = "prefectura_faqs";
+
+      const form = document.getElementById("faqForm");
+      const questionInput = document.getElementById("faqQuestion");
+      const answerInput = document.getElementById("faqAnswer");
+      const faqItems = document.getElementById("faqItems");
+      const faqEmpty = document.getElementById("faqEmpty");
+
+      function loadFaqs() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          return JSON.parse(raw);
+        } catch (e) {
+          console.error("Error leyendo faqs de localStorage", e);
+          return [];
+        }
+      }
+
+      function saveFaqs(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {
+          console.error("Error guardando faqs en localStorage", e);
+        }
+      }
+
+      function renderFaqs() {
+        const faqs = loadFaqs();
+        faqItems.innerHTML = "";
+
+        if (!faqs.length) {
+          faqEmpty.style.display = "block";
+          return;
+        }
+
+        faqEmpty.style.display = "none";
+
+        faqs.forEach((faq) => {
+          const li = document.createElement("li");
+          li.className = "faq-item";
+
+          const header = document.createElement("button");
+          header.type = "button";
+          header.className = "faq-question";
+          header.textContent = faq.question;
+          header.setAttribute("aria-expanded", "false");
+
+          const body = document.createElement("div");
+          body.className = "faq-answer";
+          body.textContent = faq.answer;
+          body.style.display = "none";
+
+          const deleteBtn = document.createElement("button");
+          deleteBtn.type = "button";
+          deleteBtn.className = "faq-delete";
+          deleteBtn.innerHTML = '<i class="bi bi-trash"></i>';
+
+          header.addEventListener("click", () => {
+            const isOpen = body.style.display === "block";
+            body.style.display = isOpen ? "none" : "block";
+            header.setAttribute("aria-expanded", String(!isOpen));
+          });
+
+          deleteBtn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            const current = loadFaqs().filter((item) => item.id !== faq.id);
+            saveFaqs(current);
+            renderFaqs();
+          });
+
+          li.appendChild(header);
+          li.appendChild(body);
+          li.appendChild(deleteBtn);
+          faqItems.appendChild(li);
+        });
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const question = questionInput.value.trim();
+        const answer = answerInput.value.trim();
+        if (!question || !answer) return;
+
+        const faqs = loadFaqs();
+        faqs.push({
+          id: Date.now(),
+          question,
+          answer,
+        });
+
+        saveFaqs(faqs);
+        renderFaqs();
+
+        form.reset();
+        questionInput.focus();
+      });
+
+
+      renderFaqs();
+    </script>
+  </body>
+</html>

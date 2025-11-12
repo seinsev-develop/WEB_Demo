@@ -1,0 +1,126 @@
+
+.calendario-board {
+  padding: 2rem 1.8rem;
+}
+
+
+
+.cal-header {
+  text-align: center;
+  margin-bottom: 1.4rem;
+}
+
+.cal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: linear-gradient(
+    120deg,
+    rgba(193, 18, 31, 0.9),
+    rgba(0, 33, 71, 0.95)
+  );
+  color: #ffffff;
+  margin-bottom: 0.6rem;
+}
+
+.cal-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 0.2rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cal-subtitle {
+  color: #e6f0ff;
+  font-size: 0.95rem;
+}
+
+/* Contenedor del calendario */
+
+#calendario {
+  margin-top: 1.2rem;
+  background-color: rgba(255, 255, 255, 0.97);
+  border-radius: 18px;
+  padding: 1rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(0, 33, 71, 0.25);
+  min-height: 520px;
+}
+
+
+/* Estilos de FullCalendar */
+
+.fc .fc-toolbar.fc-header-toolbar {
+  margin-bottom: 0.75rem;
+}
+
+.fc-toolbar-title {
+  font-size: 1.1rem !important;
+  color: #002147;
+  font-weight: 700;
+}
+
+.fc-button {
+  background-color: #004b8d !important;
+  border: none !important;
+  border-radius: 999px !important;
+  font-size: 0.8rem !important;
+}
+
+.fc-button:hover {
+  background-color: #002147 !important;
+}
+
+.fc-button.fc-button-primary:not(:disabled).fc-button-active {
+  background-color: #c1121f !important;
+}
+
+.fc-daygrid-day-number {
+  color: #002147;
+  font-weight: 600;
+}
+
+.fc-col-header-cell-cushion {
+  color: #004b8d;
+  font-weight: 700;
+}
+
+.fc-daygrid-event {
+  border-radius: 999px;
+  padding: 0 4px;
+  font-size: 0.75rem;
+  border: none;
+}
+
+.fc-daygrid-event-dot {
+  border-color: #c1121f;
+}
+
+.fc-event-title {
+  color: #ffffff;
+}
+
+
+.fc-event {
+  background-color: #004b8d;
+}
+
+
+
+@media (max-width: 768px) {
+  .calendario-board {
+    padding: 1.4rem 1rem;
+  }
+
+  #calendario {
+    padding: 0.6rem;
+  }
+}

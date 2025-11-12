@@ -1,0 +1,112 @@
+---
+import "../styles/menu.css";
+import "../styles/mapa.css";
+import fondoUrl from "../images/LOGO TRANSF_DIGIT 1.png?url";
+
+const BASE = import.meta.env.BASE_URL;
+export const prerender = false;
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mapa de la provincia de Chimborazo | Prefectura</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Iconos Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <!-- Leaflet CSS -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+  </head>
+
+  <body>
+    <!-- Botones superiores -->
+    <div class="top-actions">
+      <a class="navbtn" href={`${BASE}menu`}>
+        <i class="bi bi-arrow-left"></i> Volver al Dashboard
+      </a>
+      <a class="navbtn" href={`${BASE}`}>
+        <i class="bi bi-house-door"></i> Inicio
+      </a>
+    </div>
+
+    <main class="stage">
+      <img class="bg" src={fondoUrl} alt="Fondo del sitio" />
+
+      <div class="board mapa-board">
+        <header class="mapa-header">
+          <h1 class="mapa-title">MAPA DE LA PROVINCIA DE CHIMBORAZO</h1>
+          <p class="mapa-subtitle">
+            Marca y registra puntos de interés dentro de la provincia.
+            Puedes buscar por calles o usar coordenadas exactas de Riobamba.
+          </p>
+        </header>
+
+        <!-- Controles -->
+        <section class="mapa-controls">
+          <button
+            id="btnAddPoint"
+            type="button"
+            class="btn btn-warning btn-add-point"
+          >
+            <i class="bi bi-geo-alt-fill"></i> Añadir punto
+          </button>
+
+          <div class="mapa-search">
+            <input
+              id="searchInput"
+              type="text"
+              class="form-control"
+              placeholder="Dirección (ej. 10 de agosto y Tarqui) o coordenadas (-1.67, -78.64)"
+            />
+            <button
+              id="btnSearch"
+              type="button"
+              class="btn btn-primary"
+              title="Buscar por dirección o coordenadas"
+            >
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- Contenedor del mapa -->
+        <div id="mapaChimborazo"></div>
+
+        <!-- Panel de puntos guardados -->
+        <section class="puntos-panel mt-3">
+          <h2 class="puntos-title">Puntos guardados</h2>
+          <p class="puntos-help">
+            Haz clic en el mapa para marcar un lugar, asígnale un nombre y una
+            descripción. Los puntos se guardan en este navegador.
+          </p>
+          <div id="listaPuntos" class="puntos-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Bootstrap JS y Leaflet -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      crossorigin=""
+    ></script>
+
+    <!-- Tu JS del mapa (en public/js/mapa.js) -->
+    <script src="/js/mapa.js" is:inline></script>
+  </body>
+</html>

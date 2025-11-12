@@ -1,0 +1,22 @@
+{
+  "name": "sis-hgadpch",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "start": "astro preview"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "@supabase/supabase-js": "^2.49.8",
+    "jspdf": "^3.0.1",
+    "openai": "^6.8.1"
+  },
+  "devDependencies": {
+    "@astrojs/vercel": "^9.0.0",
+    "astro": "^5.15.1"
+  }
+}

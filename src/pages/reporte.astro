@@ -1,0 +1,26 @@
+---
+import "../styles/reporte.css";
+import Layout from '../layouts/Layout.astro'; 
+---
+
+
+<div class="header">
+  <div class="left">
+    <h2>Reporte</h2>
+    <a href="/reporte">Actualizar</a>
+    <a href="/dashboard">Dashboard</a>
+     <a href="/sorteo">Actividades</a>
+  </div>
+  <div class="right">
+    <form action="/api/auth/signout" method="post">
+      <button type="submit">Salir</button>
+    </form>
+  </div>
+</div>
+
+<div class="report-container">
+  <iframe
+    src="https://lookerstudio.google.com/embed/reporting/7836d3d7-391a-4a25-8550-8bca2eeb7aeb/page/p_sbxoo4mbfd"
+    allowfullscreen
+  ></iframe>
+</div>

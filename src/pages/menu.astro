@@ -1,0 +1,119 @@
+---
+import "../styles/menu.css";
+import "../styles/chat-fab.css";            
+import ChatFloating from "../components/ChatFloating.astro"; 
+import fondoUrl from "../images/LOGO TRANSF_DIGIT 1.png?url";
+
+const BASE = import.meta.env.BASE_URL;
+
+
+const LINKS = {
+
+  ayuda: `${BASE}chat`,          
+  formulario: `${BASE}trabajar`,
+  mapa: `${BASE}mapa`,
+  calendario: `${BASE}calendario`,
+  otros: "https://www.facebook.com/PrefecturaChimborazo",
+};
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Menú | Prefectura de Chimborazo</title>
+
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+
+    <div class="top-actions">
+      <a class="navbtn" href={`${BASE}signin?next=%2F`}>
+        <i class="bi bi-arrow-left"></i> Volver
+      </a>
+      <a class="navbtn" href={`${BASE}`}>
+        <i class="bi bi-house-door"></i> Inicio
+      </a>
+    </div>
+
+
+    <main class="stage">
+      <img class="bg" src={fondoUrl} alt="Fondo del sitio" />
+      <div class="board">
+        <h1 class="h3 text-light text-center">Dashboard</h1>
+
+        <div class="apps" aria-label="Accesos principales">
+
+          <a
+            class="app-tile tile-editar"
+            href={LINKS.ayuda}
+            title="Centro de ayuda"
+          >
+            <i class="bi bi-question-circle app-icon"></i>
+            <div class="app-title">Ayuda</div>
+            <div class="app-sub">Preguntas y respuestas</div>
+          </a>
+
+
+          <a
+            class="app-tile tile-form"
+            href={LINKS.formulario}
+            title="Seleccionar tipo de documento"
+          >
+            <i class="bi bi-ui-checks-grid app-icon"></i>
+            <div class="app-title">Formulario de Google</div>
+            <div class="app-sub">Respuestas y envíos</div>
+          </a>
+
+
+          <a
+            class="app-tile tile-ppt"
+            href={LINKS.mapa}
+            title="Mapa institucional"
+          >
+            <i class="bi bi-map app-icon"></i>
+            <div class="app-title">Mapa institucional</div>
+            <div class="app-sub">Ubicaciones y dependencias</div>
+          </a>
+
+
+          <a
+            class="app-tile tile-calendario"
+            href={LINKS.calendario}
+            title="Calendario de actividades"
+          >
+            <i class="bi bi-calendar-event app-icon"></i>
+            <div class="app-title">Calendario</div>
+            <div class="app-sub">Eventos y reuniones</div>
+          </a>
+
+          <!-- 🔹 Otros enlaces -->
+          <a
+            class="app-tile tile-otros"
+            href={LINKS.otros}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Abrir otros documentos"
+          >
+            <i class="bi bi-collection app-icon"></i>
+            <div class="app-title">Otros</div>
+            <div class="app-sub">Carpetas y archivos varios</div>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <ChatFloating />
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,429 @@
+---
+import "../styles/menu.css";
+import "../styles/calendario.css";
+
+import fondoUrl from "../images/LOGO TRANSF_DIGIT 1.png?url";
+
+const BASE = import.meta.env.BASE_URL;
+export const prerender = false;
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calendario de actividades | Prefectura</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+
+    <link
+      id="fc-css"
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/main.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="top-actions">
+      <a class="navbtn" href={`${BASE}menu`}>
+        <i class="bi bi-arrow-left"></i> Volver 
+      </a>
+      <a class="navbtn" href={`${BASE}`}>
+        <i class="bi bi-house-door"></i> Inicio
+      </a>
+    </div>
+
+    <main class="stage">
+      <img class="bg" src={fondoUrl} alt="Fondo del sitio" />
+
+      <div class="board calendario-board">
+        <header class="cal-header">
+
+          <h1 class="cal-title">Calendario de actividades</h1>
+        </header>
+
+        <div id="calendario"></div>
+      </div>
+    </main>
+
+    <div
+      class="modal fade"
+      id="eventModal"
+      tabindex="-1"
+      aria-labelledby="eventModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <form id="eventForm">
+            <div class="modal-header">
+              <h5 class="modal-title" id="eventModalLabel">Nuevo evento</h5>
+              <button
+                type="button"
+                class="btn-close"
+                id="btnCloseModal"
+                aria-label="Cerrar"
+              ></button>
+            </div>
+
+            <div class="modal-body">
+              <input type="hidden" id="eventId" />
+
+              <div class="mb-3">
+                <label for="eventTitle" class="form-label">Título</label>
+                <input
+                  type="text"
+                  id="eventTitle"
+                  class="form-control"
+                  placeholder="Ej: Reunión de coordinación"
+                  required
+                />
+              </div>
+
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="eventDate" class="form-label">Fecha</label>
+                  <input
+                    type="date"
+                    id="eventDate"
+                    class="form-control"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label for="eventTime" class="form-label">
+                    Hora (opcional)
+                  </label>
+                  <input
+                    type="time"
+                    id="eventTime"
+                    class="form-control"
+                  />
+                </div>
+              </div>
+
+              <div class="form-check mt-3">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="eventAllDay"
+                  checked
+                />
+                <label class="form-check-label" for="eventAllDay">
+                  Evento de todo el día
+                </label>
+              </div>
+            </div>
+
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-outline-danger me-auto"
+                id="btnDeleteEvent"
+                style="display:none"
+              >
+                Eliminar
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="btnCancelModal"
+              >
+                Cancelar
+              </button>
+              <button type="submit" class="btn btn-primary">
+                Guardar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script is:inline>
+      (async function () {
+        const el = document.getElementById("calendario");
+        const STORAGE_KEY = "prefectura:calendario-eventos";
+
+        function showError(msg) {
+          el.innerHTML = `
+            <div style="
+              padding:1rem 1.25rem;
+              border-radius:12px;
+              background:#fff3f3;
+              border:1px solid #ffb3b3;
+              color:#8b0000;
+              font-size:.95rem">
+              <strong>No se pudo cargar el calendario.</strong><br/>
+              <small>${msg}</small>
+            </div>`;
+        }
+
+        function loadScript(src) {
+          return new Promise((resolve, reject) => {
+            const s = document.createElement("script");
+            s.src = src;
+            s.async = true;
+            s.onload = () => resolve();
+            s.onerror = () => reject(new Error("Fallo al cargar: " + src));
+            document.head.appendChild(s);
+          });
+        }
+
+        async function ensureFullCalendar() {
+          try {
+            await loadScript(
+              "https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"
+            );
+            return true;
+          } catch (e1) {
+            console.warn(e1);
+            try {
+              const css = document.getElementById("fc-css");
+              if (css)
+                css.href =
+                  "https://unpkg.com/fullcalendar@6.1.15/main.min.css";
+              await loadScript(
+                "https://unpkg.com/fullcalendar@6.1.15/index.global.min.js"
+              );
+              return true;
+            } catch (e2) {
+              console.warn(e2);
+              showError(
+                "No se pudo descargar FullCalendar desde los CDNs. Verifica tu conexión o firewall."
+              );
+              return false;
+            }
+          }
+        }
+
+        function loadEventsFromStorage() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) {
+              return [
+                {
+                  id: "demo-1",
+                  title: "Reunión de coordinación",
+                  start: "2025-11-09T09:00:00",
+                  allDay: false,
+                },
+                {
+                  id: "demo-2",
+                  title: "Visita técnica a parroquia",
+                  start: "2025-11-12",
+                  allDay: true,
+                },
+                {
+                  id: "demo-3",
+                  title: "Capacitación interna",
+                  start: "2025-11-15T15:00:00",
+                  allDay: false,
+                },
+              ];
+            }
+            return JSON.parse(raw);
+          } catch (e) {
+            console.warn("No se pudieron leer los eventos guardados:", e);
+            return [];
+          }
+        }
+
+        function saveEventsToStorage(calendar) {
+          const events = calendar.getEvents().map((ev) => ({
+            id: ev.id,
+            title: ev.title,
+            start: ev.startStr,
+            end: ev.endStr,
+            allDay: ev.allDay,
+          }));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(events));
+        }
+
+        try {
+          const ok = await ensureFullCalendar();
+          if (!ok) return;
+
+          if (!window.FullCalendar) {
+            showError("FullCalendar no está disponible en la ventana global.");
+            return;
+          }
+
+          const initialEvents = loadEventsFromStorage();
+
+          const modalElement = document.getElementById("eventModal");
+          const form = document.getElementById("eventForm");
+          const titleInput = document.getElementById("eventTitle");
+          const dateInput = document.getElementById("eventDate");
+          const timeInput = document.getElementById("eventTime");
+          const allDayInput = document.getElementById("eventAllDay");
+          const idInput = document.getElementById("eventId");
+          const deleteBtn = document.getElementById("btnDeleteEvent");
+          const modalLabel = document.getElementById("eventModalLabel");
+          const closeBtn = document.getElementById("btnCloseModal");
+          const cancelBtn = document.getElementById("btnCancelModal");
+
+          let currentEvent = null;
+          let backdrop = null;
+
+          function openModal() {
+            backdrop = document.createElement("div");
+            backdrop.className = "modal-backdrop fade show";
+            document.body.appendChild(backdrop);
+
+            modalElement.style.display = "block";
+            modalElement.classList.add("show");
+            modalElement.removeAttribute("aria-hidden");
+          }
+
+          function closeModal() {
+            modalElement.classList.remove("show");
+            modalElement.style.display = "none";
+            modalElement.setAttribute("aria-hidden", "true");
+            if (backdrop) {
+              backdrop.remove();
+              backdrop = null;
+            }
+          }
+
+          closeBtn.addEventListener("click", closeModal);
+          cancelBtn.addEventListener("click", closeModal);
+
+          function openModalForNew(dateStr) {
+            currentEvent = null;
+            modalLabel.textContent = "Nuevo evento";
+            deleteBtn.style.display = "none";
+            idInput.value = "";
+            titleInput.value = "";
+            dateInput.value = dateStr || "";
+            timeInput.value = "";
+            allDayInput.checked = true;
+            openModal();
+          }
+
+          function openModalForEdit(event) {
+            currentEvent = event;
+            modalLabel.textContent = "Editar evento";
+            deleteBtn.style.display = "inline-block";
+            idInput.value = event.id;
+            titleInput.value = event.title;
+            allDayInput.checked = event.allDay;
+
+            const iso = event.startStr;
+            if (iso) {
+              const [d, t] = iso.split("T");
+              dateInput.value = d || "";
+              timeInput.value = t ? t.slice(0, 5) : "";
+            } else {
+              dateInput.value = "";
+              timeInput.value = "";
+            }
+
+            openModal();
+          }
+
+          const calendar = new FullCalendar.Calendar(el, {
+            initialView: "dayGridMonth",
+            locale: "es",
+            height: "auto",
+            headerToolbar: {
+              left: "prev,next today",
+              center: "title",
+              right: "dayGridMonth,timeGridWeek,timeGridDay",
+            },
+            buttonText: {
+              today: "Hoy",
+              month: "Mes",
+              week: "Semana",
+              day: "Día",
+            },
+            selectable: true,
+            selectMirror: true,
+            events: initialEvents,
+
+            dateClick(info) {
+              openModalForNew(info.dateStr);
+            },
+
+            eventClick(info) {
+              openModalForEdit(info.event);
+            },
+
+            eventAdd() {
+              saveEventsToStorage(calendar);
+            },
+            eventChange() {
+              saveEventsToStorage(calendar);
+            },
+            eventRemove() {
+              saveEventsToStorage(calendar);
+            },
+          });
+
+          calendar.render();
+
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const title = titleInput.value.trim();
+            const date = dateInput.value;
+            const time = timeInput.value;
+            const allDay = allDayInput.checked;
+
+            if (!title || !date) return;
+
+            let startStr = date;
+            if (!allDay && time) {
+              startStr = date + "T" + time + ":00";
+            }
+
+            if (currentEvent) {
+              currentEvent.setProp("title", title);
+              currentEvent.setAllDay(allDay);
+              currentEvent.setStart(startStr);
+            } else {
+              const newId = "ev-" + Date.now().toString(36);
+              calendar.addEvent({
+                id: newId,
+                title,
+                start: startStr,
+                allDay,
+              });
+            }
+
+            saveEventsToStorage(calendar);
+            closeModal();
+          });
+
+          deleteBtn.addEventListener("click", function () {
+            if (!currentEvent) return;
+            if (
+              confirm(
+                '¿Seguro que deseas eliminar el evento "' +
+                  currentEvent.title +
+                  '"?'
+              )
+            ) {
+              currentEvent.remove();
+              saveEventsToStorage(calendar);
+              closeModal();
+            }
+          });
+        } catch (err) {
+          console.error(err);
+          showError(err.message || "Error desconocido al inicializar.");
+        }
+      })();
+    </script>
+  </body>
+</html>

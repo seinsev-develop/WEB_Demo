@@ -1,0 +1,65 @@
+---
+import "../styles/chat-fab.css";
+
+const BASE = import.meta.env.BASE_URL;
+const CHAT_URL = `${BASE}chatbot`; // 👉 página del chatbot
+---
+
+<div class="chat-fab-container" aria-live="polite">
+  <!-- Botón redondo flotante -->
+  <button
+    class="chat-fab"
+    id="chat-fab-toggle"
+    type="button"
+    aria-label="Abrir asistente virtual"
+  >
+    💬
+  </button>
+
+  <!-- Ventana flotante -->
+  <div class="chat-fab-window hidden" id="chat-fab-window">
+    <div class="chat-fab-header">
+      <div class="chat-fab-title">
+        <strong>Asistente virtual</strong>
+        <span>Chat en línea</span>
+      </div>
+      <button
+        class="chat-fab-close"
+        id="chat-fab-close"
+        type="button"
+        aria-label="Cerrar chat"
+      >
+        ×
+      </button>
+    </div>
+
+    <iframe
+      class="chat-fab-frame"
+      src={CHAT_URL}
+      title="Chatbot de ayuda"
+      loading="lazy"
+    ></iframe>
+  </div>
+</div>
+
+<script is:inline>
+  window.addEventListener("DOMContentLoaded", () => {
+    const toggle = document.getElementById("chat-fab-toggle");
+    const win = document.getElementById("chat-fab-window");
+    const close = document.getElementById("chat-fab-close");
+
+    if (!toggle || !win) return;
+
+    // Abrir / cerrar
+    toggle.addEventListener("click", () => {
+      win.classList.toggle("hidden");
+    });
+
+    // Cerrar con la X
+    if (close) {
+      close.addEventListener("click", () => {
+        win.classList.add("hidden");
+      });
+    }
+  });
+</script>

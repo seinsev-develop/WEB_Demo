@@ -1,0 +1,52 @@
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f9f9f9;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0D1B2A; 
+    color: white;
+    padding: 1rem 2rem;
+    border-bottom: 4px solid #E63946;
+  }
+
+  .header .left,
+  .header .right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .header button,
+  .header a {
+    background-color: #1D3557;
+    color: white;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .header button:hover,
+  .header a:hover {
+    background-color: #E63946;
+  }
+
+  .report-container {
+    height: calc(100vh - 80px); /* resta la altura del header */
+    overflow: hidden;
+  }
+
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
